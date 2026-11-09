@@ -12,6 +12,11 @@ class ProductCategory extends Model
         'description',
     ];
 
+    public function products()
+    {
+        return $this->hasMany(Product::class);
+    }
+
     public function scopeSearch($query, $search)
     {
         if ($search) {
