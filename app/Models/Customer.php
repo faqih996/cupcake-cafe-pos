@@ -11,6 +11,11 @@ class Customer extends Model
         'phone',
     ];
 
+    public function transactions()
+    {
+        return $this->hasMany(Transaction::class);
+    }
+
     public function scopeSearch($query, $search)
     {
         if ($search) {

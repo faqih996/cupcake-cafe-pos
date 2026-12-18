@@ -25,10 +25,13 @@ class ProductCategoryController extends Controller
             ->when($request->filled('search'), function ($query) use ($request) {
                 $query->search($request->search);
             })
-            ->paginate(10);
+            ->paginate($request->input('limit', 10));
 
         return ApiResponse::success(
-            new PaginatedResource($categories, ProductCategoryResource::class),
+            new PaginatedResource(
+                $categories,
+                ProductCategoryResource::class
+            ),
             'product category list'
         );
     }

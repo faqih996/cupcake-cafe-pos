@@ -24,6 +24,7 @@ class GetProductCategoryRequest extends FormRequest
     {
         return [
             'search' => ['nullable', 'string'],
+            'page' => ['nullable', 'integer', 'min:1'],
             'limit' => ['nullable', 'integer', 'min:1', 'max:100'],
         ];
     }

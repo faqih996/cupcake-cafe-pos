@@ -16,6 +16,7 @@ class ProductCategoryImageController extends Controller
 {
     public function store(UploadProductCategoryImageRequest $request, string $id)
     {
+
         $category = ProductCategory::find($id);
 
         if (!$category) {

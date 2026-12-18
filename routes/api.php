@@ -6,6 +6,7 @@ use App\Http\Controllers\Api\V1\ProductCategoryImageController;
 use App\Http\Controllers\Api\V1\CustomerController;
 use App\Http\Controllers\Api\V1\ProductController;
 use App\Http\Controllers\Api\V1\ProductImageController;
+use App\Http\Controllers\Api\V1\TransactionController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -17,7 +18,7 @@ Route::prefix('v1')->group(function () {
         Route::post('/logout', [AuthController::class, 'logout']);
 
         Route::get('product-categories/options', [ProductCategoryController::class, 'options']);
-        Route::post('/product-categories/{id}', [ProductCategoryImageController::class, 'store']);
+        Route::post('/product-categories/{id}/image', [ProductCategoryImageController::class, 'store']);
         Route::apiResource('product-categories', ProductCategoryController::class);
 
         Route::get('products/options', [ProductController::class, 'options']);
@@ -26,5 +27,7 @@ Route::prefix('v1')->group(function () {
 
         Route::get('customers/options', [CustomerController::class, 'options']);
         Route::apiResource('customers', CustomerController::class);
+
+        Route::apiResource('transactions', TransactionController::class)->only(['index', 'store', 'show']);
     });
 });
