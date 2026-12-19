@@ -36,7 +36,9 @@ class ProductController extends Controller
 
     public function options(GetProductRequest $request)
     {
-        $products = Product::select('id', 'name')
+        $products = Product::query()
+            ->when($request->filled('search'), fn ($query) => $query->search($request->search))
+            ->when($request->filled('product_category_id'), fn ($query) => $query->byCategory($request->product_category_id))
             ->orderBy('name')
             ->get();
 

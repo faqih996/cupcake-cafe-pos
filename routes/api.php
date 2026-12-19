@@ -22,7 +22,7 @@ Route::prefix('v1')->group(function () {
         Route::apiResource('product-categories', ProductCategoryController::class);
 
         Route::get('products/options', [ProductController::class, 'options']);
-        Route::post('/products/{id}', [ProductImageController::class, 'store']);
+        Route::post('/products/{id}/image', [ProductImageController::class, 'store']);
         Route::apiResource('products', ProductController::class);
 
         Route::get('customers/options', [CustomerController::class, 'options']);
