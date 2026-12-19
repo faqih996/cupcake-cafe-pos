@@ -14,9 +14,15 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         User::create([
-            'name' => 'Admin',
-            'email' => 'admin@cupcake.com',
+            'name' => 'Super Admin',
+            'email' => 'superadmin@cupcake.com',
             'password' => bcrypt('admin123'),
-        ]);
+        ])->assignRole('super-admin');
+
+        User::create([
+            'name' => 'Cashier',
+            'email' => 'cashier@cupcake.com',
+            'password' => bcrypt('cashier123'),
+        ])->assignRole('cashier');
     }
 }

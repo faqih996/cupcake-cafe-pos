@@ -11,15 +11,23 @@ use App\Http\Resources\TransactionResource;
 use App\Models\Product;
 use App\Models\Transaction;
 use Illuminate\Http\Response;
+use Illuminate\Routing\Controllers\HasMiddleware;
+use Illuminate\Routing\Controllers\Middleware;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Spatie\Permission\Middleware\PermissionMiddleware;
 use Throwable;
 
-class TransactionController extends Controller
+class TransactionController extends Controller implements HasMiddleware
 {
-    /**
-     * Display a listing of the resource.
-     */
+    public static function middleware()
+    {
+        return[
+            new Middleware(PermissionMiddleware::using('view_transactions'), only:['index', 'show']),
+            new Middleware(PermissionMiddleware::using('create_transactions'), only:['store']),
+        ];
+    }
+
     public function index(GetTransactionRequest $request)
     {
         $transactions = Transaction::query()
