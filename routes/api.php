@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\V1\AuthController;
+use App\Http\Controllers\Api\V1\DashboardController;
 use App\Http\Controllers\Api\V1\ProductCategoryController;
 use App\Http\Controllers\Api\V1\ProductCategoryImageController;
 use App\Http\Controllers\Api\V1\CustomerController;
@@ -16,6 +17,8 @@ Route::prefix('v1')->group(function () {
     Route::middleware('auth:sanctum')->group(function () {
         Route::get('/me', [AuthController::class, 'me']);
         Route::post('/logout', [AuthController::class, 'logout']);
+
+        Route::get('dashboard/statistics', [DashboardController::class, 'statistics']);
 
         Route::get('product-categories/options', [ProductCategoryController::class, 'options']);
         Route::post('/product-categories/{id}/image', [ProductCategoryImageController::class, 'store']);
